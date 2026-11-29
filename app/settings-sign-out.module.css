@@ -1,0 +1,25 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 1px solid #c46767;
+  border-radius: 8px;
+  background: #382326;
+  color: #ffb6b6;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  background: #4b2a2e;
+}
+
+.link:focus-visible {
+  outline: 2px solid #ffd0d0;
+  outline-offset: 3px;
+}

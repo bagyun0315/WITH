@@ -1,0 +1,21 @@
+.with-bulletin, .with-bulletin form, .with-bulletin article, .with-bulletin-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+.with-bulletin :is(form, label, input, textarea, button, details, article) {
+  position: static;
+  float: none;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.with-bulletin details[open] > form { margin-top: 16px; }
+.with-bulletin form label { display: grid; gap: 6px; }
+.with-bulletin form textarea { min-height: 7em; }
+.with-bulletin article { overflow-wrap: anywhere; }
+.with-bulletin .settings-faq p { padding: 0; }
+.with-bulletin-content { white-space: pre-wrap; }
+.with-bulletin-stats { border-top: 1px solid #3b5142; padding-top: 12px; }
