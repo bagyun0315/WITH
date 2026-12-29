@@ -1,0 +1,47 @@
+# Secrets and local editor / agent state
+.env*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+.ssh/
+.openai/
+.codex/
+.agents/
+.local/
+.sites-runtime/
+.wrangler/
+.vercel/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Generated files, backups and user content
+node_modules/
+dist/
+.next/
+.vinext/
+coverage/
+*.tsbuildinfo
+*.log
+*.jsonl
+*.db*
+*.sqlite*
+*.sql
+*.dump
+*.zip
+*.tar*
+*.gz
+*.bundle
+*.bak
+uploads/
+backups/
+# Full app belongs in a separate checkout
+WITH-*/
+app/api/
+db/
+drizzle/
+lib/

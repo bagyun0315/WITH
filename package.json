@@ -1,0 +1,15 @@
+{
+  "name": "with-public-interface",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "dev": "node tools/preview.mjs serve",
+    "build": "node tools/preview.mjs build",
+    "lint": "node tools/check.mjs lint",
+    "test": "node --test tools/public.test.mjs",
+    "security": "node tools/check.mjs security",
+    "verify": "npm run lint && npm test && npm run build && npm run security",
+    "handoff": "node tools/handoff.mjs"
+  }
+}
