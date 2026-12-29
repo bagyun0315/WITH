@@ -9,6 +9,21 @@
 
 ## 개발 환경
 
+Windows에서 Node.js 26.6.0으로 전체본 개발 서버를 시작할 때 연결 지연과 `ECONNRESET`이 발생했다. 버전만이 원인인지는 확인하지 않았다. Node.js 24.24.0, pnpm 11.25.0, 별도 로컬 설정 경로 조합에서는 개발 서버가 정상 응답했다. 전체본 루트의 PowerShell 세션에서 다음을 사용한다.
+
+```powershell
+node --version
+$env:XDG_CONFIG_HOME = Join-Path $PWD '.sites-runtime/xdg'
+$env:WRANGLER_HOME = Join-Path $PWD '.sites-runtime/wrangler-home'
+$env:MINIFLARE_REGISTRY_PATH = Join-Path $PWD '.sites-runtime/registry24'
+$env:WRANGLER_REGISTRY_PATH = $env:MINIFLARE_REGISTRY_PATH
+$env:WRANGLER_SEND_METRICS = 'false'
+$env:CLOUDFLARE_CF_FETCH_ENABLED = 'false'
+pnpm dev --hostname 127.0.0.1
+```
+
+처음 실행할 때 의존성 최적화에 시간이 걸린다. 로그인 화면만 확인할 때는 `/?entry=login`으로 접속한다. 빌드된 앱은 Node.js 26.6.0의 로컬 Wrangler에서도 응답했다.
+
 - GitHub만 복제하면 공개 미리보기만 실행된다. 전체본은 [README](README.md)의 Sites 절차를 따른다.
 - 의존성 설치 전 전체 테스트를 실행하면 TypeScript 모듈을 찾지 못할 수 있다. 설치 완료 후 재시도한다. DNS 오류가 나면 허용된 패키지 레지스트리 연결을 확인한다.
 - 보안 검사는 패턴과 공개 경로 목록에 의존한다. 새 커밋의 작성자 이메일, 자유 형식 텍스트, 새 파일은 별도로 검토한다.
